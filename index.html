@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skill Friend - Learn Programming with Gamification</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <meta name="description" content="Master Python, Java, and Web Development with gamified courses, real-time challenges, mock tests, and certified learning paths on Skill Friend." />
+    <meta name="author" content="Skill Friend Platform" />
+
+    <meta property="og:title" content="Skill Friend - Learn Programming with Gamification" />
+    <meta property="og:description" content="Master Python, Java, and Web Development with gamified courses, real-time challenges, mock tests, and certified learning paths on Skill Friend." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://i.imgur.com/kE9X1yS.png" />
+    <meta property="og:image:alt" content="Skill Friend Logo" />
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Skill Friend - Learn Programming with Gamification" />
+    <meta name="twitter:description" content="Master Python, Java, and Web Development with gamified courses, real-time challenges, mock tests, and certified learning paths on Skill Friend." />
+    <meta name="twitter:site" content="@skillfriend" />
+    <meta name="twitter:image" content="https://i.imgur.com/kE9X1yS.png" />
+
+    <link rel="canonical" href="https://def-qesn-alphaproject.netlify.app" />
+
+     <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Skill Friend",
+      "url": "https://def-qesn-alphaproject.netlify.app",
+      "description": "Master Programming with gamified courses and interactive learning",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Skill Friend Platform"
+      
+      }
+    }
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <!-- Authentication Pages -->
+    <div id="auth-container" class="auth-container">
+      <!-- Sign In Page -->
+      <div id="signin-page" class="auth-page active">
+        <div class="auth-card">
+          <div class="auth-header">
+            <a href="/" class="logo">Skill Friend</a>
+            <h2>Welcome Back</h2>
+            <p>Sign in to continue your learning journey</p>
+          </div>
+          <form id="signin-form" class="auth-form">
+            <div class="form-group">
+              <label for="signin-email">Email Address</label>
+              <input type="email" id="signin-email" required>
+            </div>
+            <div class="form-group">
+              <label for="signin-password">Password</label>
+              <input type="password" id="signin-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+          </form>
+          <div class="auth-footer">
+            <p>Don't have an account? <a href="#" id="show-signup">Create Account</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sign Up Page -->
+      <div id="signup-page" class="auth-page">
+        <div class="auth-card">
+          <div class="auth-header">
+            <a href="/" class="logo">Skill Friend</a>
+            <h2>Create Account</h2>
+            <p>Start your programming journey today</p>
+          </div>
+          <form id="signup-form" class="auth-form">
+            <div class="form-group">
+              <label for="signup-name">Full Name</label>
+              <input type="text" id="signup-name" required>
+            </div>
+            <div class="form-group">
+              <label for="signup-email">Email Address</label>
+              <input type="email" id="signup-email" required>
+            </div>
+            <div class="form-group">
+              <label for="signup-password">Password</label>
+              <input type="password" id="signup-password" required minlength="6">
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+          </form>
+          <div class="auth-footer">
+            <p>Already have an account? <a href="#" id="show-signin">Sign In</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="app-container" style="display: none;">
+      <!-- Navigation -->
+      <nav class="navbar">
+        <div class="nav-container">
+          <div class="nav-brand">
+            <a href="/" class="logo">Skill Friend</a>
+          </div>
+          <div class="nav-menu" id="navMenu">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#courses" class="nav-link">Courses</a>
+            <a href="#challenges" class="nav-link">Challenges</a>
+            <a href="#certificates" class="nav-link">Certificates</a>
+            <a href="/contact.html" class="nav-link">Contact</a>
+            <div class="nav-actions">
+              <button class="btn btn-outline btn-small" id="user-profile-btn">
+                <span id="user-name">Profile</span>
+                <span id="user-points" class="user-points-badge">0 pts</span>
+              </button>
+              <button class="btn btn-primary btn-small" id="logout-btn">Logout</button>
+              <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light/dark mode">
+                <span class="sun-icon">☀️</span>
+                <span class="moon-icon">🌙</span>
+              </button>
+            </div>
+          </div>
+          <div class="nav-toggle" id="navToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
+      <section id="home" class="hero">
+        <div class="container">
+          <div class="hero-content">
+            <div class="hero-text">
+              <h1 class="hero-title">
+                Master Programming with 
+                <span class="gradient-text">Interactive Learning</span>
+              </h1>
+              <p class="hero-description">
+                Learn Python, Java, and Web Development through gamified challenges, 
+                mock tests, and earn verified digital certificates.
+              </p>
+              <div class="hero-stats">
+                <div class="stat">
+                  <span class="stat-number">85K+</span>
+                  <span class="stat-label">Students</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-number">150+</span>
+                  <span class="stat-label">Courses</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-number">95%</span>
+                  <span class="stat-label">Success Rate</span>
+                </div>
+              </div>
+              <div class="hero-actions">
+                <a href="#courses" class="btn btn-primary btn-large">Start Learning Free</a>
+                <button class="btn btn-secondary btn-large" data-action="watch-demo">Watch Demo</button>
+              </div>
+            </div>
+            <div class="hero-image">
+              <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=400&fit=crop" alt="Students learning programming" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Courses Section -->
+      <section id="courses" class="courses">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Featured Courses</h2>
+            <p class="section-description">
+              Comprehensive learning paths with 45 videos each, designed by industry experts
+            </p>
+          </div>
+          <div id="courses-grid" class="courses-grid">
+            <!-- Courses will be loaded dynamically -->
+            <div class="loader"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gamification Section -->
+      <section id="challenges" class="challenges">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Coding Challenges & Leaderboard</h2>
+            <p class="section-description">
+              Compete with peers, earn points, and climb the leaderboard
+            </p>
+          </div>
+          <div class="challenges-content">
+            <div class="leaderboard">
+              <h3 class="leaderboard-title">🏆 Top Performers</h3>
+              <div id="leaderboard-list" class="leaderboard-list">
+                <!-- Leaderboard will be loaded dynamically -->
+                <div class="loader"></div>
+              </div>
+            </div>
+            <div id="challenge-cards" class="challenge-cards">
+              <!-- Challenges will be loaded dynamically -->
+              <div class="loader"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coming Soon Section -->
+      <section id="coming-soon" class="coming-soon">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Launching Soon</h2>
+            <p class="section-description">
+              Exciting new courses are just around the corner. Get ready to expand your skills!
+            </p>
+          </div>
+          <div id="coming-soon-grid" class="courses-grid">
+            <!-- Coming soon courses will be loaded dynamically -->
+            <div class="loader"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Certificates Section -->
+      <section id="certificates" class="certificates">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Digital Certificates</h2>
+            <p class="section-description">
+              Earn verified certificates to showcase your skills
+            </p>
+          </div>
+          <div class="certificates-content">
+            <div class="certificate-preview">
+              <div class="certificate-card blurred-certificate">
+                <div class="certificate-header">
+                  <h3 class="certificate-title">Certificate of Completion</h3>
+                  <div class="certificate-logo">
+                    <span class="logo small">Skill Friend</span>
+                  </div>
+                </div>
+                <div class="certificate-body">
+                  <p class="certificate-text">This is to certify that</p>
+                  <h4 class="certificate-name">Your Name Here</h4>
+                  <p class="certificate-text">has successfully completed the</p>
+                  <h4 class="certificate-course">Complete Python Mastery Course</h4>
+                  <p class="certificate-date">Completed on: January 25, 2025</p>
+                </div>
+                <div class="certificate-footer">
+                  <div class="certificate-signature">
+                    <span>Instructor Signature</span>
+                  </div>
+                  <div class="certificate-id">
+                    <span>Certificate ID: SF-PY-2025-001</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="certificate-info">
+              <h3 class="info-title">Why Our Certificates Matter</h3>
+              <div class="info-list">
+                <div class="info-item">
+                  <span class="info-icon">✅</span>
+                  <span class="info-text">Industry-recognized credentials</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-icon">🔗</span>
+                  <span class="info-text">LinkedIn shareable certificates</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-icon">🔒</span>
+                  <span class="info-text">Blockchain-verified authenticity</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-icon">📊</span>
+                  <span class="info-text">Detailed skill assessments</span>
+                </div>
+              </div>
+              <button class="btn btn-primary" data-action="upgrade-to-pro">Upgrade to Pro for Certificates</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Section -->
+      <section id="pricing" class="pricing">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Choose Your Learning Path</h2>
+            <p class="section-description">
+              Flexible pricing options for every student
+            </p>
+          </div>
+          <div class="pricing-cards">
+            <div class="pricing-card">
+              <div class="pricing-header">
+                <h3 class="pricing-title">Free Starter</h3>
+                <div class="pricing-price">
+                  <span class="price">₹0</span>
+                  <span class="period">/forever</span>
+                </div>
+              </div>
+              <div class="pricing-features">
+                <div class="feature-item">✅ Access to first 2 videos per course</div>
+                <div class="feature-item">✅ Basic coding challenges</div>
+                <div class="feature-item">✅ Community access</div>
+                <div class="feature-item">❌ Mock tests</div>
+                <div class="feature-item">❌ Verified Certificates</div>
+              </div>
+              <button class="btn btn-outline btn-full" disabled>Current Plan</button>
+            </div>
+            
+            <div class="pricing-card featured">
+              <div class="pricing-badge">Most Popular</div>
+              <div class="pricing-header">
+                <h3 class="pricing-title">Pro Learner</h3>
+                <div class="pricing-price">
+                  <span class="price">₹210</span>
+                  <span class="period">/month</span>
+                </div>
+              </div>
+              <div class="pricing-features">
+                <div class="feature-item">✅ All 45 videos per course</div>
+                <div class="feature-item">✅ All coding challenges</div>
+                <div class="feature-item">✅ Mock tests after every 6 videos</div>
+                <div class="feature-item">✅ Verified certificates</div>
+                <div class="feature-item">✅ Full screen video player</div>
+              </div>
+              <button class="btn btn-primary btn-full" data-action="upgrade-to-pro">Upgrade to Pro</button>
+            </div>
+
+            <div class="pricing-card">
+              <div class="pricing-header">
+                <h3 class="pricing-title">Enterprise</h3>
+                <div class="pricing-price">
+                  <span class="price">Custom</span>
+                </div>
+              </div>
+              <div class="pricing-features">
+                <div class="feature-item">✅ Everything in Pro</div>
+                <div class="feature-item">✅ Custom learning paths</div>
+                <div class="feature-item">✅ Team management</div>
+                <div class="feature-item">✅ Advanced analytics</div>
+                <div class="feature-item">✅ Dedicated support</div>
+              </div>
+              <button class="btn btn-outline btn-full" data-action="contact-enterprise">Contact Sales</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-content">
+            <div class="footer-brand">
+              <a href="/" class="logo">Skill Friend</a>
+              <p class="footer-description">
+                Empowering the next generation of developers through gamified learning and interactive education.
+              </p>
+            </div>
+            <div class="footer-links">
+              <div class="footer-column">
+                <h4 class="footer-title">Courses</h4>
+                <a href="#courses" class="footer-link">Python Programming</a>
+                <a href="#courses" class="footer-link">Java Development</a>
+                <a href="#courses" class="footer-link">Web Development</a>
+                <a href="#coming-soon" class="footer-link">Data Science</a>
+              </div>
+              <div class="footer-column">
+                <h4 class="footer-title">Company</h4>
+                <a href="#challenges" class="footer-link">Challenges</a>
+                <a href="#certificates" class="footer-link">Certificates</a>
+                <a href="#pricing" class="footer-link">Pricing</a>
+              </div>
+              <div class="footer-column">
+                <h4 class="footer-title">Support</h4>
+                <a href="/contact.html" class="footer-link">Contact Us</a>
+              </div>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p class="footer-copyright">
+              © 2025 Skill Friend. Built with ❤️ for students.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Course Details Modal -->
+    <div id="course-modal" class="modal-overlay" style="display: none;">
+      <div class="modal-content course-modal-content">
+        <div class="modal-header">
+          <h3 id="course-modal-title">Course Title</h3>
+          <button class="modal-close" data-action="close-modal">&times;</button>
+        </div>
+        <div class="modal-body" id="course-modal-body">
+          <!-- Video player and playlist will be injected here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Challenge Modal -->
+    <div id="challenge-modal" class="modal-overlay" style="display: none;">
+      <div class="modal-content challenge-modal-content">
+        <div class="modal-header">
+          <h3 id="challenge-modal-title">Challenge Title</h3>
+          <button class="modal-close" data-action="close-modal">&times;</button>
+        </div>
+        <div class="modal-body" id="challenge-modal-body">
+          <!-- Challenge details and editor will be injected here -->
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
